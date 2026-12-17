@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIGC 学习资料延伸包 · 从零到能交付</title>
+<style>
+:root{--brick:#a8492f;--cream:#faf5ec;--card:#fffdfa;--navy:#22314f;--ochre:#d6b07a;--ink:#1c1e24;--grey:#7c766d;--line:#e7ddc9}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:14px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13px;color:var(--grey);white-space:nowrap;padding:4px 2px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--brick);border-color:var(--brick)}
+header{background:var(--brick);color:#fff8f1;padding:52px 0 44px}
+.kicker{font-size:12px;letter-spacing:.14em;color:var(--ochre)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.22;margin:14px 0 10px;font-weight:900}
+.sub{color:#f7dfcd;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{font-size:13px;padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff2e6}
+section{padding:44px 0 8px}
+h2{font-size:clamp(22px,5vw,28px);margin:0 0 6px;font-weight:900;color:var(--navy)}
+.lead{color:var(--brick);font-size:14px;margin:0 0 22px}
+p{margin:0 0 14px;font-size:15.5px;color:#2f333c}
+.note{font-size:13px;color:var(--grey)}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brick);border-radius:18px;padding:22px 22px 18px;margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:19px;font-weight:700;color:var(--navy)}
+.card .tag-line{font-size:13px;color:var(--grey);margin:0 0 10px}
+.card ul{margin:0;padding-left:18px}
+.card li{font-size:15px;margin-bottom:6px}
+.tool{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);margin-bottom:16px}
+.tool .row{padding:14px 18px;border-bottom:1px dashed var(--line)}
+.tool .row:last-child{border-bottom:none}
+.tool .out{font-weight:700;color:var(--navy);font-size:15.5px}
+.tool .kind{font-size:13px;color:var(--grey);margin-top:2px}
+.tool .ex{font-size:13px;color:#6b655c;margin-top:6px}
+.rules{background:var(--navy);color:#f4efe4;border-radius:18px;padding:22px;margin:18px 0 8px}
+.rules h3{color:var(--ochre);font-size:16px;margin:0 0 10px}
+.rules ol{margin:0;padding-left:20px}.rules li{font-size:14.5px;margin-bottom:6px}
+.week{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.week .no{font-size:15px;font-weight:900;color:var(--brick);letter-spacing:.04em}
+.week .goal{font-size:19px;font-weight:700;color:var(--navy);margin:2px 0 8px}
+.week .how{font-size:14px;color:#5c574f}.week .out{font-size:14px;color:var(--brick);margin-top:6px}
+.pm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.pm .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pm .num{font-size:15px;font-weight:900;color:var(--brick)}
+.pm .name{font-size:17px;font-weight:700;color:var(--navy)}
+.pm .body{font-size:14px;line-height:1.85;color:#403b34;background:#fbf7ef;border-left:3px solid var(--ochre);border-radius:10px;padding:12px 14px}
+.copy{margin-left:auto;font-size:12px;color:var(--grey);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.copy:hover{color:var(--brick);border-color:var(--brick)}
+.works{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:620px){.works{grid-template-columns:repeat(3,1fr)}}
+.work{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.work h3{font-size:17px;margin:0 0 4px;color:var(--navy)}
+.work .meta{font-size:13px;color:var(--grey);margin-bottom:10px}
+.work ul{padding-left:16px;margin:0}.work li{font-size:14px;margin-bottom:4px}
+.ask{background:var(--navy);color:#f5efe2;border-radius:18px;padding:22px;margin-top:16px}
+.ask h3{font-size:16px;color:var(--ochre);margin:0 0 10px}
+.ask p{margin:0 0 6px;color:#efe8da;font-size:15px}
+.comp{background:#244a3a;color:#eff3ee;padding:44px 0;margin-top:44px}
+.comp h2{color:#fff8f0}.comp .lead{color:var(--ochre)}
+.comp .item{margin-bottom:18px}
+.comp .item h3{font-size:16px;color:var(--ochre);margin:0 0 6px}
+.comp .item p{color:#e9eee8;font-size:15px;margin:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-size:15.5px;font-weight:700;color:var(--navy);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details p{margin:10px 0 0;font-size:14.5px;color:#4a453d}
+.howuse{background:#fffdf6;border:1px dashed var(--ochre);border-radius:18px;padding:22px;margin:22px 0 10px}
+.howuse h3{font-size:17px;color:var(--brick);margin:0 0 10px}
+.howuse ol{margin:0;padding-left:20px}.howuse li{font-size:15px;margin-bottom:6px}
+footer{background:var(--brick);color:#ffeede;padding:34px 0;margin-top:44px}
+footer .wrap{display:flex;flex-direction:column;gap:8px}
+footer .big{font-size:15px;font-weight:700}footer .small{font-size:12.5px;color:#f7d9c7}
+.top{align-self:flex-start;margin-top:8px;font-size:12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;color:#fff2e6;background:transparent;cursor:pointer}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#lines">三条线</a><a href="#tools">工具地图</a><a href="#plan">30 天</a><a href="#prompts">提示词</a><a href="#works">作品</a><a href="#comp">合规</a><a href="#faq">常见问题</a></div></nav>
+<header><div class="wrap">
+<div class="kicker">延伸包 · 2026 年 12 月版</div>
+<h1>AIGC 学习资料<br>从零到能交付</h1>
+<div class="sub">三条学习线 · 工具地图 · 30 天排期 · 10 个提示词模板</div>
+<div class="chips"><span>学习路线</span><span>工具地图</span><span>30 天计划</span><span>提示词模板</span></div>
+</div></header>
+<main class="wrap">
+<section id="intro">
+<h2>报完名之后那一段</h2>
+<p class="lead">报考资料讲门槛和手续，这份讲学什么、练什么、拿什么去面试</p>
+<p>报考资料回答的是三级怎么报、流程几步、哪里核验。但大多数人真正卡住的地方不在报名，而在报完之后：学什么、用什么工具练、练出什么能拿给面试官看。</p>
+<p>这份资料只做三件事：给一条能照着走的学习线、给一张工具地图、给一批改改就能用的提示词。</p>
+<p class="note">不替代官方教材。工具、价格、免费额度都会变，用之前自己核对当期情况；证书相关的条件与流程，一律以官方当期公示为准。</p>
+</section>
+<section id="lines">
+<h2>先分清三条线</h2>
+<p class="lead">别把三个月花在“看教程”上</p>
+<div class="card"><h3>认知线 · 2 到 3 天</h3><p class="tag-line">搞清 AIGC 能干什么、干不了什么</p><ul><li>看完就停，再多投入就是浪费时间。</li></ul></div>
+<div class="card"><h3>工具线 · 决定能不能接活</h3><p class="tag-line">把两三个主力工具练到闭眼能用</p><ul><li>不要同时开五个工具，一个出图一个剪片就够。</li></ul></div>
+<div class="card"><h3>产出线 · 决定给不给机会</h3><p class="tag-line">攒出三五个能拿出手的作品</p><ul><li>没有产出的练习，过两周就忘。</li></ul></div>
+<p class="note">认知线只在前三天占时间，之后每天的时间在工具线和产出线之间来回，而且<b>产出优先</b>。</p>
+</section>
+<section id="tools">
+<h2>按产出物选工具</h2>
+<p class="lead">不按名气选，工具更新快，记“要什么就找哪类”</p>
+<div class="tool">
+<div class="row"><div class="out">单张图、商品图、人像</div><div class="kind">文生图 / 图生图</div><div class="ex">即梦、Seedream、Midjourney、Stable Diffusion 系</div></div>
+<div class="row"><div class="out">系列图、成套视觉</div><div class="kind">参考图 + 批量生成</div><div class="ex">支持角色一致性的工具、ComfyUI</div></div>
+<div class="row"><div class="out">短视频素材</div><div class="kind">图生视频 / 文生视频</div><div class="ex">即梦、可灵、Runway 类</div></div>
+<div class="row"><div class="out">成片剪辑与字幕</div><div class="kind">剪辑软件</div><div class="ex">剪映 / CapCut 类</div></div>
+<div class="row"><div class="out">文案、脚本、改写</div><div class="kind">对话式大模型</div><div class="ex">豆包、DeepSeek、ChatGPT、Claude、Gemini</div></div>
+<div class="row"><div class="out">重复流程自动化</div><div class="kind">工作流 / 智能体平台</div><div class="ex">扣子（Coze）、n8n 类</div></div>
+</div>
+<div class="rules"><h3>选工具三条硬标准</h3><ol><li>免费额度撑得住 30 天</li><li>出图、出片速度撑得住一天 20 次试错</li><li>能导出正常格式，不被水印和分辨率卡住</li></ol><p class="note" style="color:#e6dcc8;margin-top:12px">三条里任何一条不满足，就换工具，别硬扛。</p></div>
+</section>
+<section id="plan">
+<h2>30 天自学计划</h2>
+<p class="lead">每天 40 分钟，周一到周五练，周末出成品</p>
+<div class="week"><div class="no">第 1 周</div><div class="goal">认识能力边界</div><div class="how">看案例 20 分 + 拿同一句话反复出图 20 分，记录哪句改动能改变结果</div><div class="out">周末产出：6 张同题不同风格，写清改了哪几个词</div></div>
+<div class="week"><div class="no">第 2 周</div><div class="goal">控制画面</div><div class="how">定主题 10 分 + 改提示词 25 分（主体、光线、镜头、材质各改一次）+ 存档 5 分</div><div class="out">周末产出：同一主体 3 个场景版本，元素不能丢</div></div>
+<div class="week"><div class="no">第 3 周</div><div class="goal">出视频</div><div class="how">写分镜 15 分 + 生成单镜头并拼接 25 分</div><div class="out">周末产出：15 秒三镜头短片，带字幕</div></div>
+<div class="week"><div class="no">第 4 周</div><div class="goal">做成能交付的东西</div><div class="how">整理素材 20 分 + 排版或剪辑 20 分</div><div class="out">周末产出：作品集页面或完整短片，写清改了几版</div></div>
+<p class="note">存档名写成“日期_主题_版本”，别用“最终版2”。到第 4 周你会发现，面试能讲的就是版本之间的差别。</p>
+</section>
+<section id="prompts">
+<h2>10 个能直接改用的提示词</h2>
+<p class="lead">方括号换成你自己的信息，一次只改一个变量</p>
+<div class="pm"><div class="head"><span class="num">01</span><span class="name">出主图</span><button class="copy">复制</button></div><div class="body">生成一张[商品或人物]主图，[主体]占画面[比例]，背景是[纯色或场景]，光线[柔和侧光或顶光]，镜头[平视或俯视]，风格[写实、胶片、清爽]，不要出现文字和水印。</div></div>
+<div class="pm"><div class="head"><span class="num">02</span><span class="name">换背景不改人</span><button class="copy">复制</button></div><div class="body">保留原图人物的五官、发型、表情和服装不变，只把背景换成[场景]，光线方向与原图一致，人物边缘自然，不改变体型和姿态。</div></div>
+<div class="pm"><div class="head"><span class="num">03</span><span class="name">系列图统一风格</span><button class="copy">复制</button></div><div class="body">用同一套视觉语言生成[数量]张图：统一[色调]、统一[光源方向]、统一[构图比例]，主体分别是[列表]，每张只换场景不换风格。</div></div>
+<div class="pm"><div class="head"><span class="num">04</span><span class="name">短视频分镜</span><button class="copy">复制</button></div><div class="body">把这段内容拆成[数量]个镜头，每个镜头写清：画面内容、镜头运动、时长、字幕文案。总时长[秒数]。第一个镜头 3 秒内要出现主体。</div></div>
+<div class="pm"><div class="head"><span class="num">05</span><span class="name">图生视频的运动描述</span><button class="copy">复制</button></div><div class="body">参考这张图生成[秒数]秒视频，镜头[缓慢推近或横移]，主体[动作]，背景保持静止，不要出现人物形变和手指畸变。</div></div>
+<div class="pm"><div class="head"><span class="num">06</span><span class="name">口播稿</span><button class="copy">复制</button></div><div class="body">写一段[秒数]秒口播稿，讲[主题]，受众是[人群]，开头一句话给结论，中间给[数量]个具体点，结尾给一个动作建议。口语化，句子不超过 25 字，不用书面腔。</div></div>
+<div class="pm"><div class="head"><span class="num">07</span><span class="name">图文笔记</span><button class="copy">复制</button></div><div class="body">写一篇[平台]图文笔记，标题不超过 20 字，正文[字数]字，讲[主题]。不要承诺结果，不要用“包”“保”“稳赚”这类词，结尾不要引导点赞收藏。</div></div>
+<div class="pm"><div class="head"><span class="num">08</span><span class="name">拆需求</span><button class="copy">复制</button></div><div class="body">我把需求原话贴给你：[原话]。请拆成：交付物是什么、尺寸规格、风格参考、必须包含的元素、不能出现的元素、验收标准。缺的信息列成问题清单，不要自己替我假设。</div></div>
+<div class="pm"><div class="head"><span class="num">09</span><span class="name">自查合规</span><button class="copy">复制</button></div><div class="body">检查下面这段文案有没有这些问题：绝对化承诺、夸大效果、暗示包过或包就业、未经授权使用他人肖像或品牌、可能违反平台规则。逐条指出并给替换写法。</div></div>
+<div class="pm"><div class="head"><span class="num">10</span><span class="name">作品说明</span><button class="copy">复制</button></div><div class="body">根据我给的三条作品信息，写一段 150 字以内的作品说明：做了什么、解决什么问题、用了哪些工具、改了几版、最后效果如何。不要形容词堆砌。</div></div>
+<p class="note">一次只改一个变量，改完记一句变化。连着改三个变量，你永远不知道是哪个起了作用。</p>
+</section>
+<section id="works">
+<h2>三种能拿出手的作品</h2>
+<p class="lead">各一份，就够撑一次面试或一次接单沟通</p>
+<div class="works">
+<div class="work"><h3>图像集</h3><div class="meta">同一主题 6 到 9 张</div><ul><li>含一张过程对比</li><li>主体一致、风格统一</li><li>无明显畸变</li><li>能说清每张改了什么</li></ul></div>
+<div class="work"><h3>短视频</h3><div class="meta">15 到 30 秒，3 到 5 个镜头</div><ul><li>有开头钩子</li><li>有字幕、画面不抖</li><li>时长误差 2 秒内</li></ul></div>
+<div class="work"><h3>图文或页面</h3><div class="meta">一篇完整图文，含封面正文</div><ul><li>封面和正文主题一致</li><li>正文有具体信息</li><li>不是空话</li></ul></div>
+</div>
+<div class="ask"><h3>验收只问三个问题</h3><p>1. 能不能看出是你做的？</p><p>2. 有没有明显瑕疵？</p><p>3. 别人看完知不知道你想表达什么？</p><p style="color:#d8cfbc;margin-top:10px">三个都能答上来，就可以放进作品集。</p></div>
+</section>
+<section id="jobs">
+<h2>岗位技能对照</h2>
+<p class="lead">招聘方看的不是会不会某个软件，是能不能稳定产出</p>
+<div class="tool">
+<div class="row"><div class="out">内容与视觉</div><div class="kind">出图稳定、风格统一、能按 brief 改</div><div class="ex">对应：第 2 周控画面练习 + 系列图模板</div></div>
+<div class="row"><div class="out">短视频</div><div class="kind">分镜、素材生成、粗剪、字幕</div><div class="ex">对应：第 3 周的单镜头到三镜头</div></div>
+<div class="row"><div class="out">电商视觉</div><div class="kind">商品图、场景图、批量换背景</div><div class="ex">对应：模板 2 和 3，同一商品做 6 个场景</div></div>
+<div class="row"><div class="out">办公与流程</div><div class="kind">把重复工作自动化、批量处理</div><div class="ex">对应：第 4 周的整理与批量改名练习</div></div>
+</div>
+<p class="note">具体岗位要求以对方发布的职位描述为准。面试最常被追问的是“这一版为什么比上一版好”。</p>
+</section>
+<section id="faq">
+<h2>常见问题</h2>
+<p class="lead">八个被问最多的</p>
+<details><summary>零基础要不要先学代码？</summary><p>不用。先把提示词和工具练熟，能稳定产出之后再考虑工作流和脚本，那时候学起来有目标。</p></details>
+<details><summary>要不要报班？</summary><p>先按这份计划自己走两周。走不下去再考虑外部课程，至少你知道自己缺哪一块。</p></details>
+<details><summary>一天练多久合适？</summary><p>40 分钟够了，但必须每天出东西。周末集中两小时整理比平时多练半小时有用。</p></details>
+<details><summary>工具太多选不过来怎么办？</summary><p>只选两个：一个出图，一个剪片。其余等你有明确需求再加。</p></details>
+<details><summary>生成的图有六个手指怎么办？</summary><p>先从提示词里删掉多余元素，再缩小画面比例，最后换工具。三步不行就换素材。</p></details>
+<details><summary>作品集要放几张？</summary><p>六到九张，宁少不滥。放十张烂图不如放三张能讲清楚的。</p></details>
+<details><summary>能不能直接用 AI 出的图接单？</summary><p>可以，但要确认工具的商用授权范围，并且按客户要求做后期。直接交原图，复购率很低。</p></details>
+<details><summary>多久能接第一单？</summary><p>按这份计划走完 30 天，手里有三个成品，就可以开始小单试水。</p></details>
+</section>
+<section id="use">
+<h2>怎么用这份资料</h2>
+<div class="howuse"><h3>三步走</h3><ol><li>先过一遍报考资料里的三级条件和五步流程，定好自己报哪一级。</li><li>按第 1 周到第 4 周的排期，每天走表，周末出成品。</li><li>第 4 周挑三个成品做成作品集，再拿着它去投岗或接单。</li></ol></div>
+<p class="note">别一次读完。读完就忘，按周用才有用。</p>
+</section>
+</main>
+<section class="comp" id="comp"><div class="wrap">
+<h2>这几条比工具重要</h2>
+<p class="lead">写错一句话，可能整条内容白做</p>
+<div class="item"><h3>证书口径</h3><p>培训类岗位能力证明，不是国家职业资格证，也不是上岗准入证。不承诺结果，不代报名，条件与流程以官方当期公示为准。</p></div>
+<div class="item"><h3>别用的词</h3><p>包过、保过、挂靠、包就业、花钱买证、稳赚、零风险。既不合规，也容易被平台限流。</p></div>
+<div class="item"><h3>AI 生成内容</h3><p>发布时按平台要求标注；涉及真人形象，先拿到本人授权。</p></div>
+<div class="item"><h3>版权与肖像</h3><p>不用未授权的品牌 logo、明星脸、影视截图；商用前确认工具的商用条款。</p></div>
+<div class="item"><h3>平台规则</h3><p>同一内容多平台分发时，各平台对标题、外链、引流话术的限制不一样，发之前各自核对一遍。</p></div>
+</div></section>
+<footer><div class="wrap">
+<div class="big">AIGC 学习资料延伸包</div>
+<div class="small">仅供学习参考 · 培训类岗位能力证明 · 非职业资格证 · 非上岗准入证</div>
+<div class="small">政策与官方条件以当期公示为准 · 2026 年 12 月版</div>
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部</button>
+</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var box=b.closest('.pm').querySelector('.body');var t=box.textContent.trim();function ok(){b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1400)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中';setTimeout(function(){b.textContent='复制'},1400)})}else{var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中';setTimeout(function(){b.textContent='复制'},1400)}})});
+</script>
+</body>
+</html>
